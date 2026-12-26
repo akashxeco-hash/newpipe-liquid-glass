@@ -13,7 +13,7 @@
         android:clipToPadding="false"
         android:layoutAnimation="@anim/liquid_layout_animation"
         android:paddingTop="8dp"
-        android:paddingBottom="96dp"
+        android:paddingBottom="24dp"
         android:scrollbars="vertical"
         tools:listitem="@layout/list_stream_card_item" />
 

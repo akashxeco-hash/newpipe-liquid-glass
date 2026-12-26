@@ -132,7 +132,7 @@
     <dimen name="liquid_card_margin_h">16dp</dimen>
     <dimen name="liquid_card_margin_v">8dp</dimen>
     <dimen name="liquid_tab_bar_height">64dp</dimen>
-    <dimen name="liquid_tab_bar_margin_h">16dp</dimen>
+    <dimen name="liquid_tab_bar_margin_h">10dp</dimen>
     <dimen name="liquid_tab_bar_margin_b">12dp</dimen>
     <dimen name="liquid_mini_player_margin">10dp</dimen>
 </resources>

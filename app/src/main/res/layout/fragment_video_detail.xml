@@ -639,30 +639,30 @@
     <RelativeLayout
         android:id="@+id/overlay_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginHorizontal="@dimen/liquid_mini_player_margin"
-        android:layout_marginVertical="4dp"
+        android:layout_height="@dimen/mini_player_height"
+        android:layout_gravity="top"
         android:background="?attr/liquid_glass_mini_player_bg"
         android:elevation="14dp"
-        android:paddingHorizontal="8dp">
+        android:paddingStart="18dp"
+        android:paddingEnd="14dp">
 
         <ImageButton
             android:id="@+id/overlay_thumbnail"
-            android:layout_width="64dp"
-            android:layout_height="44dp"
+            android:layout_width="88dp"
+            android:layout_height="50dp"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
-            android:layout_marginStart="4dp"
-            android:background="@color/transparent_background_color"
+            android:background="@drawable/bg_liquid_mini_thumb"
+            android:clipToOutline="true"
             android:scaleType="centerCrop"
-            tools:ignore="ContentDescription" />
+            tools:ignore="ContentDescription,UnusedAttribute" />
 
         <LinearLayout
             android:id="@+id/overlay_metadata_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginStart="10dp"
-            android:layout_marginEnd="6dp"
+            android:layout_marginEnd="4dp"
             android:layout_toStartOf="@+id/overlay_buttons_layout"
             android:layout_toEndOf="@+id/overlay_thumbnail"
             android:clickable="true"
@@ -713,8 +713,8 @@
 
             <ImageButton
                 android:id="@+id/overlay_play_queue_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/title_activity_play_queue"
                 android:scaleType="center"
@@ -723,8 +723,8 @@
 
             <ImageButton
                 android:id="@+id/overlay_play_pause_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginHorizontal="2dp"
                 android:background="?attr/liquid_glass_pill_bg"
                 android:contentDescription="@string/pause"
@@ -735,8 +735,8 @@
 
             <ImageButton
                 android:id="@+id/overlay_close_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/close"
                 android:scaleType="center"

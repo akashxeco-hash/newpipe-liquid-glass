@@ -91,6 +91,13 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         youtubeRestrictedModeEnabledKey = getString(R.string.youtube_restricted_mode_enabled);
         youtubeRestrictedModeEnabled = prefs.getBoolean(youtubeRestrictedModeEnabledKey, false);
         mainTabsPositionKey = getString(R.string.main_tabs_position_key);
+        final String migratedKey = "liquid_glass_bottom_tabs_v2_migrated";
+        if (!DeviceUtils.isTv(requireContext()) && !prefs.getBoolean(migratedKey, false)) {
+            prefs.edit()
+                    .putBoolean(mainTabsPositionKey, true)
+                    .putBoolean(migratedKey, true)
+                    .apply();
+        }
         mainTabsPositionBottom = prefs.getBoolean(
                 mainTabsPositionKey, !DeviceUtils.isTv(requireContext()));
     }
