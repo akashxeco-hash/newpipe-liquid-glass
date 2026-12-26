@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="progress_horizontal_drawable" format="reference" />
+    <!-- Can't refer to colors directly in drawable's xml-->
+    <attr name="toolbar_shadow" format="reference" />
+    <attr name="selector" format="reference" />
+    <attr name="checked_selector" format="reference" />
+    <attr name="focused_selector" format="reference" />
+    <attr name="dashed_border" format="reference" />
+
+    <attr name="actionColor" format="color" />
+    <attr name="separator_color" format="color" />
+    <attr name="contrast_background_color" format="color" />
+    <attr name="windowBackground" format="color" />
+    <attr name="colorPrimary" format="color" />
+    <attr name="toolbarSearchColor" format="reference|color" />
+
+    <attr name="card_item_background_color" format="color" />
+    <attr name="card_item_contrast_color" format="color" />
+    <attr name="border_color" format="color" />
+
+    <!-- Apple TV+ / Liquid Glass theme attributes -->
+    <attr name="liquid_glass_bar_bg" format="reference" />
+    <attr name="liquid_glass_card_bg" format="reference" />
+    <attr name="liquid_glass_pill_bg" format="reference" />
+    <attr name="liquid_glass_mini_player_bg" format="reference" />
+    <attr name="liquid_glass_dialog_bg" format="reference" />
+    <attr name="liquid_glass_search_bg" format="reference" />
+    <attr name="liquid_glass_tab_bar_bg" format="reference" />
+    <attr name="liquid_glass_tab_indicator" format="reference" />
+    <attr name="liquid_button_primary_bg" format="reference" />
+    <attr name="liquid_label_primary" format="color" />
+    <attr name="liquid_label_secondary" format="color" />
+    <attr name="liquid_label_tertiary" format="color" />
+    <attr name="liquid_icon_tint" format="color" />
+    <attr name="liquid_tab_inactive_tint" format="color" />
+    <attr name="liquid_tab_active_tint" format="color" />
+    <attr name="liquid_button_primary_text" format="color" />
+</resources>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="5dp"
+    android:background="?attr/liquid_glass_card_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="14dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/itemThumbnailView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginEnd="@dimen/comment_item_avatar_right_margin"
+        android:focusable="false"
+        android:src="@drawable/placeholder_person"
+        app:shapeAppearance="@style/CircularImageView"
+        app:strokeColor="?attr/border_color"
+        app:strokeWidth="1dp"
+        tools:ignore="RtlHardcoded" />
+
+    <ImageView
+        android:id="@+id/detail_pinned_view"
+        android:layout_width="@dimen/video_item_detail_pinned_image_width"
+        android:layout_height="@dimen/video_item_detail_pinned_image_height"
+        android:layout_alignParentTop="true"
+        android:layout_marginEnd="@dimen/video_item_detail_pinned_right_margin"
+        android:layout_toEndOf="@+id/itemThumbnailView"
+        android:contentDescription="@string/detail_pinned_comment_view_description"
+        android:src="@drawable/ic_pin"
+        app:tint="?attr/liquid_label_secondary" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/itemTitleView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_toEndOf="@+id/detail_pinned_view"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:lines="1"
+        android:textColor="?attr/liquid_label_secondary"
+        android:textSize="@dimen/comment_item_title_text_size"
+        tools:text="Author Name • 5 months ago" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/itemCommentContentView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/itemTitleView"
+        android:layout_marginTop="6dp"
+        android:layout_toEndOf="@+id/itemThumbnailView"
+        android:lineSpacingExtra="2dp"
+        android:textColor="?attr/liquid_label_primary"
+        android:textSize="@dimen/comment_item_content_text_size"
+        tools:text="@tools:sample/lorem/random[1]" />
+
+    <ImageView
+        android:id="@+id/detail_thumbs_up_img_view"
+        android:layout_width="@dimen/video_item_detail_like_image_width"
+        android:layout_height="@dimen/video_item_detail_like_image_height"
+        android:layout_below="@id/itemCommentContentView"
+        android:layout_alignBottom="@+id/replies_button"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/itemThumbnailView"
+        android:contentDescription="@string/detail_likes_img_view_description"
+        android:src="@drawable/ic_thumb_up"
+        app:tint="?attr/liquid_label_secondary" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/detail_thumbs_up_count_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/detail_thumbs_up_img_view"
+        android:layout_alignBottom="@id/detail_thumbs_up_img_view"
+        android:layout_marginStart="@dimen/video_item_detail_like_margin"
+        android:layout_toEndOf="@id/detail_thumbs_up_img_view"
+        android:gravity="center"
+        android:lines="1"
+        android:textColor="?attr/liquid_label_secondary"
+        android:textSize="@dimen/video_item_detail_likes_text_size"
+        tools:text="12M" />
+
+    <ImageView
+        android:id="@+id/detail_heart_image_view"
+        android:layout_width="@dimen/video_item_detail_heart_image_size"
+        android:layout_height="@dimen/video_item_detail_heart_image_size"
+        android:layout_alignTop="@id/detail_thumbs_up_img_view"
+        android:layout_alignBottom="@id/detail_thumbs_up_img_view"
+        android:layout_marginStart="@dimen/video_item_detail_heart_margin"
+        android:layout_toEndOf="@+id/detail_thumbs_up_count_view"
+        android:contentDescription="@string/detail_heart_img_view_description"
+        android:src="@drawable/ic_heart" />
+
+    <Button
+        android:id="@+id/replies_button"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_below="@id/itemCommentContentView"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="@dimen/video_item_detail_heart_margin"
+        android:layout_marginTop="8dp"
+        android:background="?attr/liquid_glass_pill_bg"
+        android:fontFamily="sans-serif-medium"
+        android:minWidth="44dp"
+        android:minHeight="44dp"
+        android:paddingHorizontal="16dp"
+        android:textAllCaps="false"
+        android:textColor="?attr/liquid_label_primary"
+        android:textSize="12sp"
+        tools:text="543 replies" />
+
+</RelativeLayout>

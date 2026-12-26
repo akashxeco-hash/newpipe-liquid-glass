@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="24dp"
+    android:background="?attr/liquid_glass_card_bg"
+    android:gravity="center"
+    android:minHeight="136dp"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¯\\_(ツ)_/¯"
+        android:textColor="?attr/liquid_label_secondary"
+        android:textSize="26sp"
+        tools:ignore="HardcodedText" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:paddingHorizontal="16dp"
+        android:text="@string/empty_list_subtitle"
+        android:textColor="?attr/liquid_label_primary"
+        android:textSize="15sp" />
+</LinearLayout>

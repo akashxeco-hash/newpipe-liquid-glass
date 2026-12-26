@@ -1,0 +1,133 @@
+name: Build Signed Liquid Glass APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+      - dev
+    tags:
+      - 'v*'
+    paths-ignore:
+      - 'README.md'
+      - 'doc/**'
+      - 'fastlane/**'
+      - 'assets/**'
+  pull_request:
+    branches:
+      - main
+      - master
+      - dev
+
+permissions:
+  contents: write
+
+jobs:
+  build-signed-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required Android SDK 37 platform & build tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+
+      - name: Run static checks and JVM unit tests
+        run: ./gradlew :app:checkDependenciesOrder :app:runKtlint :app:runCheckstyle :app:testDebugUnitTest --stacktrace
+
+      - name: Prepare release signing keystore
+        id: keystore
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          KEYSTORE_PATH="${RUNNER_TEMP}/release.keystore"
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ] && [ -n "$SIGNING_KEYSTORE_PASSWORD" ] && [ -n "$SIGNING_KEY_ALIAS" ] && [ -n "$SIGNING_KEY_PASSWORD" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+            echo "SIGNING_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "signing_mode=secret" >> "$GITHUB_OUTPUT"
+            echo "Using repository signing secrets for release APK." >> "$GITHUB_STEP_SUMMARY"
+          else
+            EPHEMERAL_PASS="liquidglass-ci-$(date +%s)"
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass "$EPHEMERAL_PASS" \
+              -alias "newpipe-liquid-glass" \
+              -keypass "$EPHEMERAL_PASS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=NewPipe Liquid Glass, OU=CI, O=OpenSource, L=NA, ST=NA, C=US"
+            echo "SIGNING_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "SIGNING_KEYSTORE_PASSWORD=$EPHEMERAL_PASS" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_ALIAS=newpipe-liquid-glass" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_PASSWORD=$EPHEMERAL_PASS" >> "$GITHUB_ENV"
+            echo "signing_mode=ephemeral" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Signing Notice"
+              echo "No permanent signing secrets were detected, so a one-time release keystore was generated to produce an installable signed APK."
+              echo "For seamless in-place updates across builds, add these repository secrets:"
+              echo "- \`SIGNING_KEYSTORE_BASE64\`"
+              echo "- \`SIGNING_KEYSTORE_PASSWORD\`"
+              echo "- \`SIGNING_KEY_ALIAS\`"
+              echo "- \`SIGNING_KEY_PASSWORD\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Build signed release APK
+        run: ./gradlew :app:assembleRelease --stacktrace -DskipFormatKtlint
+
+      - name: Verify APK signature and rename
+        id: apk
+        run: |
+          VERSION_NAME="$(jq -r '.elements[0].versionName' app/build/outputs/apk/release/output-metadata.json)"
+          SRC_APK="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -n 1)"
+          OUT_APK="app/build/outputs/apk/release/NewPipe-LiquidGlass-v${VERSION_NAME}-signed.apk"
+          mv "$SRC_APK" "$OUT_APK"
+          "${ANDROID_HOME}/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$OUT_APK"
+          echo "apk_path=$OUT_APK" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Build Output"
+            echo "- Version: \`${VERSION_NAME}\`"
+            echo "- Artifact: \`$(basename "$OUT_APK")\`"
+            echo "- Signed: Verified via \`apksigner\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload signed APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NewPipe-LiquidGlass-signed-apk
+          path: ${{ steps.apk.outputs.apk_path }}
+          retention-days: 30
+
+      - name: Publish GitHub Release on tag push
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.apk.outputs.apk_path }}
+          generate_release_notes: true
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/release.keystore"

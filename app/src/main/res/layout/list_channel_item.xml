@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="5dp"
+    android:background="?attr/liquid_glass_card_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="12dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/itemThumbnailView"
+        android:layout_width="@dimen/video_item_search_avatar_image_width"
+        android:layout_height="@dimen/video_item_search_avatar_image_height"
+        android:layout_marginEnd="14dp"
+        android:padding="1dp"
+        android:src="@drawable/placeholder_person"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearance="@style/CircularImageView"
+        app:strokeColor="?attr/border_color"
+        app:strokeWidth="1dp"
+        tools:ignore="RtlHardcoded" />
+
+    <TextView
+        android:id="@+id/itemTitleView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="-0.01"
+        android:lines="1"
+        android:textColor="?attr/liquid_label_primary"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/itemChannelDescriptionView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/itemThumbnailView"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Channel Title" />
+
+    <TextView
+        android:id="@+id/itemChannelDescriptionView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="4dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="?attr/liquid_label_secondary"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@+id/itemAdditionalDetails"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/itemTitleView"
+        app:layout_constraintTop_toBottomOf="@+id/itemTitleView"
+        tools:text="Channel description snippet..." />
+
+    <TextView
+        android:id="@+id/itemAdditionalDetails"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:lines="1"
+        android:textColor="?attr/liquid_label_tertiary"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/itemTitleView"
+        app:layout_constraintTop_toBottomOf="@+id/itemChannelDescriptionView"
+        tools:text="10M subscribers • 1000 videos" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

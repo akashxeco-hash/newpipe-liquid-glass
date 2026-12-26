@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/windowBackground">
+
+    <androidx.viewpager.widget.ViewPager
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/main_tab_layout" />
+
+    <org.schabi.newpipe.views.ScrollableTabLayout
+        android:id="@+id/main_tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/liquid_tab_bar_height"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/liquid_tab_bar_margin_h"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="@dimen/liquid_tab_bar_margin_h"
+        android:layout_marginBottom="@dimen/liquid_tab_bar_margin_b"
+        android:background="?attr/liquid_glass_tab_bar_bg"
+        android:elevation="12dp"
+        android:paddingHorizontal="8dp"
+        app:tabGravity="fill"
+        app:tabIconTint="?attr/liquid_tab_active_tint"
+        app:tabIndicator="?attr/liquid_glass_tab_indicator"
+        app:tabIndicatorColor="@android:color/transparent"
+        app:tabIndicatorFullWidth="true"
+        app:tabIndicatorGravity="stretch"
+        app:tabIndicatorHeight="52dp"
+        app:tabInlineLabel="false"
+        app:tabMinWidth="64dp"
+        app:tabRippleColor="@android:color/transparent"
+        app:tabSelectedTextColor="?attr/liquid_tab_active_tint"
+        app:tabTextAppearance="@style/LiquidTabTextAppearance"
+        app:tabTextColor="?attr/liquid_tab_inactive_tint" />
+
+</RelativeLayout>

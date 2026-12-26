@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="contrastColor">@color/liquid_light_label_primary</color>
+    <color name="defaultIconTint">@color/liquid_light_label_primary</color>
+
+    <!-- Brand & Launcher -->
+    <color name="ic_launcher_background">#0A0C12</color>
+
+    <color name="placeholder_background">#1C1F28</color>
+    <color name="placeholder_foreground">#323746</color>
+
+    <!-- Apple TV+ / Liquid Glass Core Palette -->
+    <color name="liquid_obsidian_bg">#08090D</color>
+    <color name="liquid_obsidian_surface">#12141B</color>
+    <color name="liquid_obsidian_surface_elevated">#1A1D27</color>
+    <color name="liquid_obsidian_glass">#CC161822</color>
+    <color name="liquid_obsidian_glass_strong">#E611131B</color>
+    <color name="liquid_obsidian_glass_pill">#33FFFFFF</color>
+    <color name="liquid_obsidian_border">#24FFFFFF</color>
+    <color name="liquid_obsidian_border_strong">#40FFFFFF</color>
+    <color name="liquid_obsidian_divider">#18FFFFFF</color>
+    <color name="liquid_obsidian_label_primary">#F5F5F7</color>
+    <color name="liquid_obsidian_label_secondary">#A1A1AA</color>
+    <color name="liquid_obsidian_label_tertiary">#9898A2</color>
+    <color name="liquid_specular_top">#2EFFFFFF</color>
+    <color name="liquid_specular_bottom">#08FFFFFF</color>
+
+    <color name="liquid_oled_bg">#000000</color>
+    <color name="liquid_oled_surface">#0D0F14</color>
+    <color name="liquid_oled_surface_elevated">#151821</color>
+    <color name="liquid_oled_glass">#D90A0B0F</color>
+    <color name="liquid_oled_border">#1FFFFFFF</color>
+
+    <color name="liquid_light_bg">#F2F2F7</color>
+    <color name="liquid_light_surface">#FFFFFF</color>
+    <color name="liquid_light_surface_elevated">#FFFFFF</color>
+    <color name="liquid_light_glass">#D9F9F9FC</color>
+    <color name="liquid_light_glass_strong">#EEFFFFFF</color>
+    <color name="liquid_light_glass_pill">#14000000</color>
+    <color name="liquid_light_border">#16000000</color>
+    <color name="liquid_light_border_strong">#29000000</color>
+    <color name="liquid_light_divider">#14000000</color>
+    <color name="liquid_light_label_primary">#1C1C1E</color>
+    <color name="liquid_light_label_secondary">#636366</color>
+    <color name="liquid_light_label_tertiary">#5C5C61</color>
+    <color name="liquid_light_specular_top">#CCFFFFFF</color>
+    <color name="liquid_light_specular_bottom">#40FFFFFF</color>
+
+    <!-- System Accents (Apple HIG, WCAG AA verified) -->
+    <color name="liquid_accent_blue_dark">#0A84FF</color>
+    <color name="liquid_accent_blue_light">#0062CC</color>
+    <color name="liquid_accent_ice">#64D2FF</color>
+    <color name="liquid_live_red">#E6D70015</color>
+    <color name="liquid_live_red_border">#66FFFFFF</color>
+    <color name="liquid_duration_glass">#BD090A0F</color>
+    <color name="liquid_duration_border">#33FFFFFF</color>
+
+    <!-- Light Theme (Apple Frost) -->
+    <color name="light_background_color">@color/liquid_light_bg</color>
+    <color name="light_dialog_background_color">@color/liquid_light_surface</color>
+    <color name="light_settings_accent_color">@color/liquid_accent_blue_light</color>
+    <color name="light_separator_color">@color/liquid_light_divider</color>
+    <color name="light_ripple_color">#22000000</color>
+    <color name="light_selected_color">#18007AFF</color>
+    <color name="light_contrast_background_color">#12000000</color>
+    <color name="light_shadow_start_color">#18000000</color>
+    <color name="light_license_background_color">@color/liquid_light_surface</color>
+    <color name="light_license_text_color">@color/liquid_light_label_primary</color>
+    <color name="light_card_item_background_color">@color/liquid_light_surface</color>
+    <color name="light_card_item_contrast_color">#F0F0F5</color>
+    <color name="light_border_color">@color/liquid_light_border</color>
+
+    <!-- Dark Theme (Apple TV+ Cinema Obsidian) -->
+    <color name="dark_background_color">@color/liquid_obsidian_bg</color>
+    <color name="dark_dialog_background_color">@color/liquid_obsidian_surface_elevated</color>
+    <color name="dark_settings_accent_color">@color/liquid_accent_blue_dark</color>
+    <color name="dark_separator_color">@color/liquid_obsidian_divider</color>
+    <color name="dark_ripple_color">#28FFFFFF</color>
+    <color name="dark_selected_color">#22FFFFFF</color>
+    <color name="dark_contrast_background_color">#1CFFFFFF</color>
+    <color name="dark_shadow_start_color">#48000000</color>
+    <color name="dark_license_background_color">@color/liquid_obsidian_surface</color>
+    <color name="dark_license_text_color">@color/liquid_obsidian_label_primary</color>
+    <color name="dark_queue_background_color">#E00B0C12</color>
+    <color name="dark_card_item_background_color">@color/liquid_obsidian_surface</color>
+    <color name="dark_card_item_contrast_color">@color/liquid_obsidian_surface_elevated</color>
+    <color name="dark_border_color">@color/liquid_obsidian_border</color>
+
+    <!-- Black Theme (OLED Cinema) -->
+    <color name="black_background_color">@color/liquid_oled_bg</color>
+    <color name="black_settings_accent_color">@color/liquid_accent_blue_dark</color>
+    <color name="black_separator_color">#1AFFFFFF</color>
+    <color name="black_contrast_background_color">#16FFFFFF</color>
+    <color name="black_card_item_background_color">@color/liquid_oled_surface</color>
+    <color name="black_card_item_contrast_color">@color/liquid_oled_surface_elevated</color>
+    <color name="black_border_color">@color/liquid_oled_border</color>
+
+    <!-- Miscellaneous -->
+    <color name="queue_background_color">@color/dark_queue_background_color</color>
+    <color name="drawer_header_font_color">#F5F5F7</color>
+    <color name="duration_background_color">@color/liquid_duration_glass</color>
+    <color name="live_duration_background_color">@color/liquid_live_red</color>
+    <color name="playlist_stream_count_background_color">#CC0B0C12</color>
+    <color name="duration_text_color">#F5FFFFFF</color>
+    <color name="video_overlay_color">#52000000</color>
+
+    <color name="subscribe_text_color">#08090D</color>
+    <color name="subscribed_background_color">#29FFFFFF</color>
+    <color name="subscribed_text_color">#D4D4D8</color>
+
+    <color name="transparent_background_color">#00000000</color>
+    <color name="selected_background_color">#2EFFFFFF</color>
+
+    <!-- GigaGet theme -->
+    <color name="bluegray">#64748B</color>
+
+    <!-- GigaGet download Theme colors -->
+    <color name="audio_left_to_load_color">#3F3F46</color>
+    <color name="audio_already_load_color">#F5F5F7</color>
+    <color name="video_left_to_load_color">#3B82F6</color>
+    <color name="video_already_load_color">#0A84FF</color>
+    <color name="subtitle_left_to_load_color">#38BDF8</color>
+    <color name="subtitle_already_load_color">#0EA5E9</color>
+
+    <!-- Component colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="white_secondary">#B8B8C2</color>
+
+    <color name="gray">#636366</color>
+
+    <color name="black">#000000</color>
+
+</resources>

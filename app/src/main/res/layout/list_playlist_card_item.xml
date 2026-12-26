@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/liquid_card_margin_h"
+    android:layout_marginTop="@dimen/liquid_card_margin_v"
+    android:layout_marginEnd="@dimen/liquid_card_margin_h"
+    android:layout_marginBottom="@dimen/liquid_card_margin_v"
+    android:background="?attr/liquid_glass_card_bg"
+    android:clickable="true"
+    android:elevation="4dp"
+    android:focusable="true"
+    android:paddingBottom="14dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/itemThumbnailView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/placeholder_thumbnail_playlist"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearance="@style/RoundedThumbnailTop18"
+        tools:ignore="RtlHardcoded" />
+
+    <View
+        android:id="@+id/videoCountOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="10dp"
+        android:background="@drawable/bg_liquid_playlist_count"
+        app:layout_constraintBottom_toBottomOf="@id/itemThumbnailView"
+        app:layout_constraintEnd_toEndOf="@id/itemThumbnailView"
+        app:layout_constraintTop_toTopOf="@id/itemThumbnailView"
+        app:layout_constraintWidth_percent="0.30" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/itemStreamCountView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:textAppearance="?android:attr/textAppearanceSmall"
+        android:textColor="@color/duration_text_color"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@id/playIcon"
+        app:layout_constraintEnd_toEndOf="@id/videoCountOverlay"
+        app:layout_constraintStart_toStartOf="@id/videoCountOverlay"
+        app:layout_constraintTop_toTopOf="@id/videoCountOverlay"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="42" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/playIcon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="6dp"
+        android:src="@drawable/ic_playlist_play"
+        android:tint="@color/duration_text_color"
+        app:layout_constraintBottom_toBottomOf="@id/videoCountOverlay"
+        app:layout_constraintEnd_toEndOf="@id/videoCountOverlay"
+        app:layout_constraintStart_toStartOf="@id/videoCountOverlay"
+        app:layout_constraintTop_toBottomOf="@id/itemStreamCountView" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/itemTitleView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="14dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="-0.015"
+        android:maxLines="2"
+        android:textColor="?attr/liquid_label_primary"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/itemThumbnailView"
+        tools:ignore="RtlHardcoded"
+        tools:text="Curated Collection" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/itemUploaderView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:lines="1"
+        android:textColor="?attr/liquid_label_secondary"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="@id/itemTitleView"
+        app:layout_constraintStart_toStartOf="@id/itemTitleView"
+        app:layout_constraintTop_toBottomOf="@id/itemTitleView"
+        tools:ignore="RtlHardcoded"
+        tools:text="Uploader" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

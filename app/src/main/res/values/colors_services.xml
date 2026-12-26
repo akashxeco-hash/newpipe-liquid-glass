@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unified Apple TV+ Liquid Glass service palettes (refined, restrained chrome) -->
+
+    <!-- YouTube -->
+    <color name="light_youtube_primary_color">#F2F2F7</color>
+    <color name="light_youtube_accent_color">#0062CC</color>
+
+    <color name="dark_youtube_primary_color">#0E1016</color>
+    <color name="dark_youtube_accent_color">#F5F5F7</color>
+
+    <!-- SoundCloud -->
+    <color name="light_soundcloud_primary_color">#F2F2F7</color>
+    <color name="light_soundcloud_accent_color">#FF9500</color>
+
+    <color name="dark_soundcloud_primary_color">#0E1016</color>
+    <color name="dark_soundcloud_accent_color">#FF9F0A</color>
+
+    <!-- PeerTube -->
+    <color name="light_peertube_primary_color">#F2F2F7</color>
+    <color name="light_peertube_accent_color">#FF6B00</color>
+
+    <color name="dark_peertube_primary_color">#0E1016</color>
+    <color name="dark_peertube_accent_color">#FF8A3D</color>
+
+    <!-- media.ccc.de -->
+    <color name="light_media_ccc_primary_color">#F2F2F7</color>
+    <color name="light_media_ccc_accent_color">#5E5CE6</color>
+
+    <color name="dark_media_ccc_primary_color">#0E1016</color>
+    <color name="dark_media_ccc_accent_color">#7D7AFF</color>
+
+    <!-- Bandcamp -->
+    <color name="light_bandcamp_primary_color">#F2F2F7</color>
+    <color name="light_bandcamp_accent_color">#0097B2</color>
+
+    <color name="dark_bandcamp_primary_color">#0E1016</color>
+    <color name="dark_bandcamp_accent_color">#64D2FF</color>
+
+</resources>
